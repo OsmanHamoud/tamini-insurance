@@ -1,0 +1,167 @@
+﻿/* Responsive polish shared across Tamini pages */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+.grid,
+.flex {
+  min-width: 0;
+}
+
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+p,
+li,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  nav .h-20 {
+    height: 4.5rem !important;
+  }
+
+  nav img {
+    max-height: 3rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 11vw, 3.5rem) !important;
+    line-height: 1.14 !important;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 8vw, 2.55rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  h3 {
+    line-height: 1.25 !important;
+  }
+
+  section {
+    scroll-margin-top: 5rem;
+  }
+
+  .min-h-\[750px\],
+  .min-h-\[720px\] {
+    min-height: auto !important;
+  }
+
+  .h-\[60vh\] {
+    height: auto !important;
+    min-height: 420px !important;
+  }
+
+  .h-\[400px\],
+  .h-\[450px\],
+  .h-\[500px\],
+  .h-\[550px\] {
+    height: auto !important;
+    min-height: 260px;
+  }
+
+  .py-28,
+  .py-32 {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  .pt-24,
+  .pt-20 {
+    padding-top: 3.5rem !important;
+  }
+
+  .px-8,
+  .px-10 {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  .p-10,
+  .p-16 {
+    padding: 1.5rem !important;
+  }
+
+  .rounded-\[2rem\],
+  .rounded-\[2\.5rem\] {
+    border-radius: 1.25rem !important;
+  }
+
+  .w-80,
+  .w-72 {
+    width: min(20rem, 100vw) !important;
+  }
+
+  footer .text-\[20px\],
+  footer .text-\[17\.5px\] {
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .fixed.bottom-6.right-6 {
+    right: 1rem !important;
+    bottom: 1rem !important;
+    width: 3.25rem !important;
+    height: 3.25rem !important;
+  }
+
+  .fixed.bottom-6.right-6 img,
+  .fixed.bottom-6.right-6 svg {
+    width: 1.7rem !important;
+    height: 1.7rem !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  h1 {
+    font-size: clamp(3rem, 7vw, 4.5rem) !important;
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem) !important;
+  }
+
+  .py-28,
+  .py-32 {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+/* Keep content visible in full-page screenshots and client presentations. */
+.reveal,
+.reveal-left,
+.reveal-right {
+  opacity: 1 !important;
+  transform: none !important;
+}

@@ -1,0 +1,777 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamini Insurance | Protection & Peace of Mind in Djibouti</title>
+    <link rel="icon" type="image/png" href="image/favicon.png">
+  <link rel="apple-touch-icon" href="image/favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Sora (headings) + Outfit (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #1F3C88;
+      --blue-dark: #0E1A36;
+      --blue-mid: #162d6b;
+      --green: #6BBF59;
+      --green-dark: #5aa94a;
+    }
+
+    body { font-family: 'Outfit', sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Sora', sans-serif; }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes zoomBg {
+      0%   { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .animate-zoom {
+      animation: zoomBg 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    .logo-float { animation: float 8s ease-in-out infinite; }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+    .animate-pulse-soft { animation: pulseSoft 3s infinite; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* Custom UI Elements */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    
+    .glass-dark {
+      background: rgba(31, 60, 136, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(31, 60, 136, 0.08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #6BBF59, #4da840);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.1);
+    }
+  </style>
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body class="bg-[#F8FAFC] text-gray-800">
+
+<!-- FLOATING LOGO WATERMARK -->
+<img src="image/logo%20minue.png" alt="" 
+     class="fixed opacity-[0.02] w-72 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0 logo-float hidden md:block"/>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="sticky top-0 z-50 backdrop-blur-md bg-[#1F3C88]/95 shadow-[0_4px_30px_rgba(0,0,0,0.15)] transition-all duration-300 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center group">
+      <img src="image/logo_text.svg" alt="Tamini Insurance" class="h-10 md:h-12 w-auto group-hover:scale-105 transition-transform duration-500 brightness-0 invert"/>
+    </a>
+
+    <div class="hidden md:flex items-center space-x-8 text-white/90 font-medium">
+      <a href="index.html"      class="text-[#6BBF59] font-bold">Home</a>
+      <a href="about.html"      class="hover:text-[#6BBF59] transition-colors duration-300">About</a>
+      <a href="insurances.html" class="hover:text-[#6BBF59] transition-colors duration-300">Insurances</a>
+      <a href="claims.html"     class="hover:text-[#6BBF59] transition-colors duration-300">Claims</a>
+      <a href="contact.html"    class="hover:text-[#6BBF59] transition-colors duration-300">Contact</a>
+      <a href="quote.html" class="ml-4 bg-[#6BBF59] text-white px-7 py-3 rounded-xl font-bold shadow-[0_8px_20px_rgba(107,191,89,0.3)] hover:bg-[#5aa94a] hover:shadow-[0_12px_25px_rgba(107,191,89,0.4)] hover:-translate-y-1 transition-all duration-300">
+        Get a Quote
+      </a>
+    </div>
+    <button id="mobileMenuBtn" class="md:hidden text-white hover:text-[#6BBF59] text-3xl transition-colors">&#9776;</button>
+  </div>
+  <div class="w-full h-[3px] bg-[#6BBF59]"></div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="fixed top-0 right-0 w-80 h-full bg-[#1F3C88] text-white shadow-2xl translate-x-full transition-transform duration-500 ease-in-out md:hidden z-50">
+  <div class="p-8 flex flex-col space-y-6 text-xl font-medium">
+    <button id="mobileClose" class="text-4xl self-end mb-4 hover:text-[#6BBF59] transition-colors">&times;</button>
+    <a href="index.html"      class="text-[#6BBF59] font-bold">Home</a>
+    <a href="about.html"      class="hover:text-[#6BBF59] transition-colors">About</a>
+    <a href="insurances.html" class="hover:text-[#6BBF59] transition-colors">Insurances</a>
+    <a href="claims.html"     class="hover:text-[#6BBF59] transition-colors">Claims</a>
+    <a href="contact.html"    class="hover:text-[#6BBF59] transition-colors">Contact</a>
+    <a href="quote.html" class="mt-8 bg-[#6BBF59] text-white py-4 text-center rounded-xl font-bold shadow-lg hover:bg-[#5aa94a] transition-colors">
+      Get a Quote
+    </a>
+  </div>
+</div>
+<div id="menuBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden md:hidden z-40 transition-opacity"></div>
+
+
+<!-- ========== HERO ========== -->
+<section class="relative min-h-[750px] flex items-center overflow-hidden">
+  <!-- BG -->
+  <div class="absolute inset-0">
+    <img src="image/GetInsured.jpg" class="absolute inset-0 w-full h-full object-cover animate-zoom" alt=""/>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0E1A36]/95 via-[#1F3C88]/80 to-[#6BBF59]/20"></div>
+  </div>
+
+  <!-- Decorative blur circles -->
+  <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#6BBF59]/10 blur-[100px] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-[#1F3C88]/30 blur-[100px] pointer-events-none"></div>
+
+  <!-- Main Text Content -->
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 py-24 lg:py-32 grid lg:grid-cols-12 gap-12 items-center">
+    <!-- TEXT -->
+    <div class="lg:col-span-7 space-y-8 text-center lg:text-left reveal-left">
+      <div class="inline-flex items-center gap-3 bg-white/10 border border-white/20 text-white text-sm px-5 py-2.5 rounded-full backdrop-blur-md shadow-lg">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#6BBF59] animate-pulse-soft"></span>
+        <span class="font-medium tracking-wide">Trusted Insurance in Djibouti</span>
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.15] tracking-tight">
+        Reliable Insurance.<br/>
+        <span class="text-[#6BBF59]">For Any Purpose.</span>
+      </h1>
+
+      <p class="text-white/80 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+        Tamini Insurance protects you beyond compensation. We provide unparalleled peace of mind through easy, ethical, and convenient coverage for your family and business.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start pt-4 relative z-20">
+        <a href="quote.html" class="px-8 py-4 bg-[#6BBF59] text-white text-lg font-bold rounded-xl shadow-[0_10px_25px_rgba(107,191,89,0.3)] hover:bg-[#5aa94a] hover:shadow-[0_15px_35px_rgba(107,191,89,0.4)] hover:-translate-y-1 transition-all duration-300">
+          Get a Free Quote
+        </a>
+        <a href="https://wa.me/25321350403" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 text-white text-lg font-bold rounded-xl hover:bg-white/20 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+          <img src="image/icon-whatsapp.svg" alt="" class="w-5 h-5 brightness-0 invert"> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Anchored Image Content -->
+  <div class="absolute inset-0 pointer-events-none z-10">
+    <div class="max-w-7xl mx-auto h-full relative px-6">
+      <div class="hidden lg:block absolute bottom-0 right-6 xl:right-0 pointer-events-auto reveal-right">
+        <div class="relative transform hover:scale-[1.02] transition-transform duration-700 origin-bottom">
+          <img src="image/Tamini%202%20person.png" class="w-[450px] xl:w-[500px] drop-shadow-[0_20px_30px_rgba(0,0,0,0.4)]" alt="Tamini Insurance team"/>
+          
+          <!-- Floating Badge 2 -->
+          <div class="absolute bottom-24 -right-8 glass-card px-6 py-4 rounded-2xl shadow-2xl border border-white/40 border-l-4 border-l-[#6BBF59] animate-float">
+            <p class="text-[#1F3C88] font-bold text-lg">24/7 Support</p>
+            <p class="text-gray-500 text-sm font-medium">Always here for you</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== STATS STRIP ========== -->
+<section class="bg-[#0E1A36] py-16 relative overflow-hidden">
+  <div class="absolute inset-0 bg-[#1F3C88]/20 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')]"></div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
+      <div class="stat-card rounded-2xl p-8 text-center reveal">
+        <p class="text-5xl font-extrabold text-white font-sora counter drop-shadow-md" data-target="25" data-suffix="+">0+</p>
+        <p class="text-[#6BBF59] font-semibold mt-2 tracking-wide uppercase text-sm">Years of Experience</p>
+      </div>
+      <div class="stat-card rounded-2xl p-8 text-center reveal" style="transition-delay:.1s">
+        <p class="text-5xl font-extrabold text-white font-sora counter drop-shadow-md" data-target="10" data-suffix="K+">0K+</p>
+        <p class="text-[#6BBF59] font-semibold mt-2 tracking-wide uppercase text-sm">Clients Protected</p>
+      </div>
+      <div class="stat-card rounded-2xl p-8 text-center reveal" style="transition-delay:.2s">
+        <p class="text-5xl font-extrabold text-white font-sora counter drop-shadow-md" data-target="6" data-suffix="">0</p>
+        <p class="text-[#6BBF59] font-semibold mt-2 tracking-wide uppercase text-sm">Insurance Products</p>
+      </div>
+      <div class="stat-card rounded-2xl p-8 text-center reveal" style="transition-delay:.3s">
+        <p class="text-5xl font-extrabold text-white font-sora counter drop-shadow-md" data-target="98" data-suffix="%">0%</p>
+        <p class="text-[#6BBF59] font-semibold mt-2 tracking-wide uppercase text-sm">Claims Satisfaction</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== INSURANCE SOLUTIONS ========== -->
+<section class="py-28 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-20 reveal">
+      <span class="text-[#6BBF59] font-bold tracking-widest uppercase text-sm bg-[#6BBF59]/10 px-4 py-2 rounded-full">What We Offer</span>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-[#1F3C88] mt-6 mb-6">Our Premium Solutions</h2>
+      <p class="text-lg text-gray-500 max-w-2xl mx-auto font-light">Reliable, tailored coverage designed to protect what matters most &mdash; providing stability for you, your family, and your business.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <a href="travel.html" class="group bg-white border border-gray-100 p-8 rounded-[2rem] card-hover reveal shadow-sm" style="transition-delay:.0s">
+        <div class="w-16 h-16 rounded-2xl bg-[#f0f4ff] flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300"><img src="image/icon-travel.svg" alt="" class="h-10 w-10 object-contain"></div><h3 class="text-2xl font-bold text-[#1F3C88] mb-3">Travel Insurance</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6 font-light">Enjoy a carefree trip with our comprehensive coverage against loss of money, personal belongings and flight delays.</p>
+        <div class="flex items-center text-[#6BBF59] font-bold text-sm group-hover:translate-x-2 transition-transform">
+          Learn more <span class="ml-2">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="auto.html" class="group bg-white border border-gray-100 p-8 rounded-[2rem] card-hover reveal shadow-sm" style="transition-delay:.1s">
+        <div class="w-16 h-16 rounded-2xl bg-[#f0f4ff] flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300"><img src="image/icon-car.svg" alt="" class="h-10 w-10 object-contain"></div><h3 class="text-2xl font-bold text-[#1F3C88] mb-3">Automotive Insurance</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6 font-light">Tamini Insurance covers you, your passengers and your car. Choose the right car insurance coverage to drive with peace of mind.</p>
+        <div class="flex items-center text-[#6BBF59] font-bold text-sm group-hover:translate-x-2 transition-transform">
+          Learn more <span class="ml-2">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="home.html" class="group bg-white border border-gray-100 p-8 rounded-[2rem] card-hover reveal shadow-sm" style="transition-delay:.2s">
+        <div class="w-16 h-16 rounded-2xl bg-[#f0f4ff] flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300"><img src="image/icon-home.svg" alt="" class="h-10 w-10 object-contain"></div><h3 class="text-2xl font-bold text-[#1F3C88] mb-3">Home Insurance</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6 font-light">Give your home the protection it needs. Tamini Insurance will help you protect your home and belongings from the unexpected.</p>
+        <div class="flex items-center text-[#6BBF59] font-bold text-sm group-hover:translate-x-2 transition-transform">
+          Learn more <span class="ml-2">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="insurances.html" class="group bg-gradient-to-br from-[#1F3C88] to-[#112457] p-8 rounded-[2rem] text-white card-hover reveal shadow-xl" style="transition-delay:.3s">
+        <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-6 group-hover:bg-white/20 group-hover:scale-110 transition-all duration-300"><img src="image/icon-shield.svg" alt="" class="h-10 w-10 object-contain brightness-0 invert"></div><h3 class="text-2xl font-bold mb-3">All Insurances</h3>
+        <p class="text-white/70 text-sm leading-relaxed mb-6 font-light">View our complete range of bespoke insurance products tailored for every need.</p>
+        <div class="flex items-center text-[#6BBF59] font-bold text-sm group-hover:translate-x-2 transition-transform">
+          View all <span class="ml-2">&rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== WHY TAMINI ========== -->
+<section class="py-28 bg-gradient-to-br from-[#6BBF59] to-[#429538] relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <img src="image/logo%20minue.png" class="absolute -right-10 -top-10 w-[500px] logo-float pointer-events-none" alt=""/>
+    <img src="image/logo%20minue.png" class="absolute -left-20 -bottom-20 w-[400px] logo-float pointer-events-none" alt="" style="animation-delay:3s"/>
+  </div>
+  
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-20 reveal">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Why Choose Tamini Insurance?</h2>
+      <p class="text-white/90 text-xl max-w-3xl mx-auto font-light leading-relaxed">Decades of experience serving Djibouti with professionalism, unwavering integrity, and deeply rooted ethical values.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="glass-card rounded-[2rem] p-8 shadow-xl card-hover reveal" style="transition-delay:.0s">
+        <div class="w-16 h-16 rounded-2xl bg-[#6BBF59]/15 flex items-center justify-center mb-6 border border-[#6BBF59]/20">
+          <img src="image/icon-map.svg" alt="" class="h-10 w-10 object-contain"></div><h3 class="text-xl font-extrabold text-[#1F3C88] mb-3">Local Expertise</h3>
+        <p class="text-gray-600 text-sm leading-relaxed font-light">Deep, unparalleled understanding of Djibouti's market, legal framework, and client needs.</p>
+      </div>
+      
+      <div class="glass-card rounded-[2rem] p-8 shadow-xl card-hover reveal" style="transition-delay:.1s">
+        <div class="w-16 h-16 rounded-2xl bg-[#6BBF59]/15 flex items-center justify-center mb-6 border border-[#6BBF59]/20">
+          <img src="image/icon-takaful.svg" alt="" class="h-10 w-10 object-contain"></div><h3 class="text-xl font-extrabold text-[#1F3C88] mb-3">Takaful Options</h3>
+        <p class="text-gray-600 text-sm leading-relaxed font-light">Sharia-compliant insurance models &mdash; ethical, transparent, and community-focused.</p>
+      </div>
+      
+      <div class="glass-card rounded-[2rem] p-8 shadow-xl card-hover reveal" style="transition-delay:.2s">
+        <div class="w-16 h-16 rounded-2xl bg-[#6BBF59]/15 flex items-center justify-center mb-6 border border-[#6BBF59]/20">
+          <img src="image/icon-fast.svg" alt="" class="h-10 w-10 object-contain"></div><h3 class="text-xl font-extrabold text-[#1F3C88] mb-3">Fast Claims</h3>
+        <p class="text-gray-600 text-sm leading-relaxed font-light">Streamlined, highly efficient, and transparent claims processing when you need it most.</p>
+      </div>
+      
+      <div class="glass-card rounded-[2rem] p-8 shadow-xl card-hover reveal" style="transition-delay:.3s">
+        <div class="w-16 h-16 rounded-2xl bg-[#6BBF59]/15 flex items-center justify-center mb-6 border border-[#6BBF59]/20">
+          <img src="image/icon-team.svg" alt="" class="h-10 w-10 object-contain"></div><h3 class="text-xl font-extrabold text-[#1F3C88] mb-3">Dedicated Team</h3>
+        <p class="text-gray-600 text-sm leading-relaxed font-light">A team of seasoned advisors ready to provide bespoke guidance for your precise needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== ABOUT PREVIEW ========== -->
+<section class="py-32 bg-white relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-[#F8FAFC] rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+
+    <!-- TEXT -->
+    <div class="space-y-8 reveal-left">
+      <span class="text-[#6BBF59] font-bold tracking-widest uppercase text-sm bg-[#6BBF59]/10 px-4 py-2 rounded-full">About Us</span>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-[#1F3C88] leading-[1.2]">
+        Your Trusted Partner for a Secure Future
+      </h2>
+      <p class="text-gray-500 leading-relaxed text-lg font-light">
+        Tamini Insurance is passionately committed to protecting individuals, families, and businesses through reliable, ethical, and modern insurance solutions that promote unwavering stability and long-term peace of mind.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#e8f5e9] flex items-center justify-center shrink-0">
+            <span class="text-[#6BBF59] font-bold">&#10003;</span>
+          </div>
+          <p class="text-gray-700 font-medium text-sm mt-2">Licensed & regulated in Djibouti</p>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#e8f5e9] flex items-center justify-center shrink-0">
+            <span class="text-[#6BBF59] font-bold">&#10003;</span>
+          </div>
+          <p class="text-gray-700 font-medium text-sm mt-2">Sharia-compliant Takaful options</p>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#e8f5e9] flex items-center justify-center shrink-0">
+            <span class="text-[#6BBF59] font-bold">&#10003;</span>
+          </div>
+          <p class="text-gray-700 font-medium text-sm mt-2">Trusted by major companies</p>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#e8f5e9] flex items-center justify-center shrink-0">
+            <span class="text-[#6BBF59] font-bold">&#10003;</span>
+          </div>
+          <p class="text-gray-700 font-medium text-sm mt-2">Expert claims support &mdash; 24/7</p>
+        </div>
+      </div>
+
+      <div class="pt-4">
+        <a href="about.html" class="inline-flex items-center justify-center bg-[#1F3C88] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#162d6b] shadow-[0_10px_20px_rgba(31,60,136,0.2)] hover:shadow-[0_15px_30px_rgba(31,60,136,0.3)] hover:-translate-y-1 transition-all duration-300">
+          Discover Our Story
+        </a>
+      </div>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="relative reveal-right mt-10 lg:mt-0">
+      <div class="relative rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] group">
+        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+        <img src="image/Taminiinsurance.jpg" alt="Tamini Insurance Headquarters" class="w-full h-[550px] object-cover transform group-hover:scale-105 transition-transform duration-700"/>
+      </div>
+      
+      <!-- Floating Card -->
+      <div class="absolute -bottom-8 -left-8 glass-card border-l-4 border-[#6BBF59] px-8 py-6 rounded-2xl shadow-2xl z-20 animate-float" style="animation-delay: 1s;">
+        <p class="text-[#1F3C88] font-extrabold text-3xl mb-1">25+</p>
+        <p class="text-gray-500 font-medium">Years of Excellence</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ========== TAKE CARE OF WHAT MATTERS ========== -->
+<section class="py-28 bg-[#0E1A36] relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#1F3C88] blur-[120px] pointer-events-none opacity-50"></div>
+  
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+    <div class="reveal-left order-2 lg:order-1">
+      <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl group">
+        <img src="image/tamini-protect.jpg" alt="Peace of mind for families" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0E1A36] via-transparent to-transparent opacity-80"></div>
+      </div>
+    </div>
+    
+    <div class="space-y-8 reveal-right order-1 lg:order-2">
+      <span class="text-[#6BBF59] font-bold tracking-widest uppercase text-sm bg-[#6BBF59]/10 px-4 py-2 rounded-full border border-[#6BBF59]/20">For Individuals & Families</span>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-white leading-[1.2]">
+        Take care of what matters to you
+      </h2>
+      <p class="text-white/70 leading-relaxed text-lg font-light">
+        Tamini Insurance is all about providing a financial safety and stability that will help you take care of yourself, your assets and those you love when you need it the most. It plays a central role in your financial wellbeing.
+      </p>
+      
+      <ul class="space-y-4 text-white/80 font-light">
+        <li class="flex items-center gap-3"><span class="text-[#6BBF59]">&#10022;</span> Comprehensive coverage for every life stage</li>
+        <li class="flex items-center gap-3"><span class="text-[#6BBF59]">&#10022;</span> Affordable plans tailored to your budget</li>
+        <li class="flex items-center gap-3"><span class="text-[#6BBF59]">&#10022;</span> Hassle-free policy management</li>
+      </ul>
+
+      <div class="pt-4">
+        <a href="insurances.html" class="inline-flex items-center bg-[#6BBF59] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#5aa94a] shadow-[0_10px_20px_rgba(107,191,89,0.2)] hover:shadow-[0_15px_30px_rgba(107,191,89,0.3)] hover:-translate-y-1 transition-all duration-300">
+          Explore Personal Plans <span class="ml-2">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== PROTECT YOUR BUSINESS ========== -->
+<section class="py-28 bg-[#F8FAFC] relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="space-y-8 reveal-left">
+      <span class="text-[#1F3C88] font-bold tracking-widest uppercase text-sm bg-[#1F3C88]/10 px-4 py-2 rounded-full">For Businesses & Corporations</span>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-[#1F3C88] leading-[1.2]">
+        Protect your business
+      </h2>
+      <p class="text-gray-500 leading-relaxed text-lg font-light">
+        Tamini Insurance will take care of your company and employees' coverage while you focus on growing a successful business. Our range of business products is designed to fit best your values and your needs.
+      </p>
+      
+      <ul class="space-y-4 text-gray-600 font-medium">
+        <li class="flex items-center gap-3">
+          <div class="w-6 h-6 rounded-full bg-[#1F3C88]/10 flex items-center justify-center"><span class="text-[#1F3C88] text-xs">&#10003;</span></div>
+          Property & Asset Protection
+        </li>
+        <li class="flex items-center gap-3">
+          <div class="w-6 h-6 rounded-full bg-[#1F3C88]/10 flex items-center justify-center"><span class="text-[#1F3C88] text-xs">&#10003;</span></div>
+          Employee Health & Benefits
+        </li>
+        <li class="flex items-center gap-3">
+          <div class="w-6 h-6 rounded-full bg-[#1F3C88]/10 flex items-center justify-center"><span class="text-[#1F3C88] text-xs">&#10003;</span></div>
+          Professional & Public Liability
+        </li>
+      </ul>
+
+      <div class="pt-4">
+        <a href="business.html" class="inline-flex items-center bg-[#1F3C88] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#162d6b] shadow-[0_10px_20px_rgba(31,60,136,0.2)] hover:-translate-y-1 transition-all duration-300">
+          Discover Corporate Solutions <span class="ml-2">&rarr;</span>
+        </a>
+      </div>
+    </div>
+    
+    <div class="reveal-right">
+      <div class="relative rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] group">
+        <img src="image/taminibusiness.jpg" alt="Business professionals" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"/>
+        
+        <!-- Overlay Card -->
+        <div class="absolute bottom-6 right-6 glass-card px-6 py-4 rounded-xl shadow-lg border border-white/40">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">&#128200;</span><div>
+              <p class="text-[#1F3C88] font-bold">Scale Securely</p>
+              <p class="text-gray-500 text-xs">Risk Management</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== TAKAFUL ========== -->
+<section class="py-28 bg-gradient-to-r from-[#1F3C88] to-[#112457] relative overflow-hidden">
+  <!-- Islamic geometric pattern hint using SVG background -->
+  <div class="absolute inset-0 opacity-5 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIwIDBMMzAgMTBMMjAgMjBMMTAgMTBMMjAgMFpNNDAgMjBMMzAgMzBMMjAgMjBMMzAgMTBMNDAgMjBaTTAgMjBMMTAgMTBMMjAgMjBMMTAgMzBMMCAyMFpNMjAgNDBMMzAgMzBMMjAgMjBMMTAgMzBMMjAgNDBaIiBmaWxsPSIjZmZmIi8+PC9zdmc+')]"></div>
+
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+
+    <!-- IMAGE -->
+    <div class="relative reveal-left">
+      <!-- CHANGED IMAGE: Much more professional for Takaful -->
+      <img src="image/csm_Islamic_Insurance_01_Nath_1132bc98a4.jpg" class="rounded-[2.5rem] shadow-2xl w-full h-[500px] object-cover" alt="Islamic Takaful Coverage"/>
+      
+      <div class="absolute -bottom-6 -right-6 glass-card px-8 py-5 rounded-2xl shadow-2xl border border-white/20">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-[#6BBF59]/20 rounded-full flex items-center justify-center">
+            <span class="text-[#6BBF59] text-2xl">&#9770;</span>
+          </div>
+          <div>
+            <span class="text-[#1F3C88] font-extrabold block">Sharia-Compliant</span>
+            <span class="text-gray-500 text-sm font-medium">Takaful Certified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEXT -->
+    <div class="space-y-8 reveal-right">
+      <span class="inline-block text-sm font-bold tracking-widest uppercase text-[#6BBF59] bg-[#6BBF59]/10 px-4 py-2 rounded-full border border-[#6BBF59]/20">
+        Islamic Takaful Coverage
+      </span>
+
+      <h2 class="text-4xl md:text-5xl font-extrabold text-white leading-[1.2]">
+        Ethical Insurance Built on Mutual Protection
+      </h2>
+
+      <div class="w-24 h-1.5 bg-[#6BBF59] rounded-full"></div>
+
+      <p class="text-white/80 text-lg leading-relaxed font-light">
+        Tamini Insurance provides Takaful solutions based on shared contributions and ethical finance. A cooperative model protecting families and institutions without Riba (interest) or Gharar (uncertainty).
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-6 pt-2">
+        <div class="glass-dark p-4 rounded-xl flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-[#6BBF59] flex items-center justify-center text-white text-sm shrink-0">&#10003;</div>
+          <span class="text-white font-medium">Mutual Risk Sharing</span>
+        </div>
+        <div class="glass-dark p-4 rounded-xl flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-[#6BBF59] flex items-center justify-center text-white text-sm shrink-0">&#10003;</div>
+          <span class="text-white font-medium">Islamic Fund Mgmt.</span>
+        </div>
+        <div class="glass-dark p-4 rounded-xl flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-[#6BBF59] flex items-center justify-center text-white text-sm shrink-0">&#10003;</div>
+          <span class="text-white font-medium">No Riba & No Gharar</span>
+        </div>
+        <div class="glass-dark p-4 rounded-xl flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-[#6BBF59] flex items-center justify-center text-white text-sm shrink-0">&#10003;</div>
+          <span class="text-white font-medium">Community Oriented</span>
+        </div>
+      </div>
+
+      <div class="pt-6">
+        <a href="quote.html" class="inline-flex items-center bg-[#6BBF59] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#5aa94a] shadow-[0_10px_20px_rgba(107,191,89,0.2)] hover:-translate-y-1 transition-all duration-300">
+          Request Takaful Quote <span class="ml-2">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== EXPERT ADVICE ========== -->
+<section class="py-28 bg-white relative overflow-hidden">
+  <div class="absolute top-0 left-0 w-full h-[300px] bg-gradient-to-b from-[#F8FAFC] to-white"></div>
+  
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+    <div class="space-y-8 reveal-left">
+      <span class="text-[#6BBF59] font-bold tracking-widest uppercase text-sm bg-[#6BBF59]/10 px-4 py-2 rounded-full">Speak To An Expert</span>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-[#1F3C88] leading-[1.2]">
+        Bespoke Guidance for Your Needs
+      </h2>
+      <p class="text-gray-500 text-lg leading-relaxed font-light">
+        Insurance isn't one-size-fits-all. Speak with our dedicated advisors to engineer a coverage portfolio that aligns perfectly with your life or business goals &mdash; with absolute transparency.
+      </p>
+      
+      <div class="flex items-center gap-6 pt-4">
+        <a href="contact.html" class="bg-[#1F3C88] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#162d6b] shadow-[0_10px_20px_rgba(31,60,136,0.2)] hover:-translate-y-1 transition-all duration-300">
+          Schedule Consultation
+        </a>
+        <div class="flex flex-col">
+          <span class="text-gray-400 text-sm">Or call us directly</span>
+          <a href="tel:+25321350403" class="text-[#1F3C88] font-bold hover:text-[#6BBF59] transition-colors">+253 21 35 04 03</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="reveal-right">
+      <!-- CHANGED IMAGE: to avoid repeating the generic Taminiinsurance.jpg -->
+      <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl">
+        <img src="image/tamini-insurance-cover.20220613.avif" alt="Expert Insurance Consultation" class="w-full h-[450px] object-cover hover:scale-105 transition-transform duration-700"/>
+        <div class="absolute inset-0 bg-[#1F3C88]/10 mix-blend-multiply pointer-events-none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== FINAL CTA ========== -->
+<section class="py-32 bg-gradient-to-br from-[#0E1A36] via-[#1F3C88] to-[#0E1A36] relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.03]">
+    <img src="image/logo%20minue.png" class="absolute w-[800px] -top-40 -left-40 logo-float pointer-events-none" alt=""/>
+    <img src="image/logo%20minue.png" class="absolute w-[600px] -bottom-20 -right-20 logo-float pointer-events-none" style="animation-delay:4s" alt=""/>
+  </div>
+  
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+    <div class="inline-flex items-center gap-2 mb-8 px-6 py-2 bg-white/10 border border-white/20 rounded-full backdrop-blur-md">
+      <span class="text-[#6BBF59]">&#9733;</span><span class="text-white/90 font-medium tracking-wide">Trusted Insurance Partner in Djibouti</span><span class="text-[#6BBF59]">&#9733;</span>
+    </div>
+    
+    <h2 class="text-5xl md:text-6xl font-extrabold text-white mb-8 leading-[1.1]">
+      Let's Secure Your <br/><span class="gradient-text">Future Together</span>
+    </h2>
+    
+    <p class="text-white/70 text-xl md:text-2xl mb-12 leading-relaxed font-light max-w-2xl mx-auto">
+      Don't leave tomorrow to chance. Join thousands of clients who sleep better knowing Tamini has them covered.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row justify-center gap-6">
+      <a href="quote.html" class="bg-[#6BBF59] text-white px-10 py-5 rounded-xl font-bold text-lg hover:bg-[#5aa94a] shadow-[0_15px_30px_rgba(107,191,89,0.3)] hover:shadow-[0_20px_40px_rgba(107,191,89,0.4)] hover:-translate-y-2 transition-all duration-300">
+        Get Your Free Quote
+      </a>
+      <a href="contact.html" class="glass-card text-white px-10 py-5 rounded-xl font-bold text-lg hover:bg-white hover:text-[#1F3C88] shadow-lg hover:-translate-y-2 transition-all duration-300 border-none bg-white/10">
+        Contact an Advisor
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-[#0a1226] text-gray-400 pt-24 pb-12 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+    
+    <div class="lg:pr-8">
+      <img src="image/logo_text.svg" class="h-12 mb-6 brightness-0 invert opacity-90 hover:opacity-100 transition-opacity" alt="Tamini Logo"/>
+      <p class="text-sm leading-relaxed font-light mb-6">
+        Tamini Insurance provides ethical, reliable and bespoke insurance solutions for individuals, families, and high-growth businesses in Djibouti.
+      </p>
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#6BBF59]/10 rounded-lg border border-[#6BBF59]/20">
+        <span class="text-[#6BBF59] text-xl">&#10003;</span>
+        <span class="text-white font-medium text-sm">25+ Years Experience</span>
+      </div>
+    </div>
+    
+    <div>
+      <h3 class="text-white font-bold text-lg mb-6">Company</h3>
+      <ul class="space-y-4 text-sm font-light">
+        <li><a href="about.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> About Us</a></li>
+        <li><a href="insurances.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Insurance Products</a></li>
+        <li><a href="claims.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Make a Claim</a></li>
+        <li><a href="quote.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Request a Quote</a></li>
+        <li><a href="contact.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Contact Us</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h3 class="text-white font-bold text-lg mb-6">Our Solutions</h3>
+      <ul class="space-y-4 text-sm font-light">
+        <li><a href="travel.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Travel Insurance</a></li>
+        <li><a href="auto.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Auto Insurance</a></li>
+        <li><a href="health.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Health Insurance</a></li>
+        <li><a href="business.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Business Insurance</a></li>
+        <li><a href="marine.html" class="hover:text-[#6BBF59] flex items-center gap-2 transition-colors"><span class="text-xs">&#9654;</span> Marine Insurance</a></li>
+        <li><a href="takaful.html" class="text-[#6BBF59] hover:text-white flex items-center gap-2 transition-colors font-medium"><span class="text-xs">&#9654;</span> Islamic Takaful</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h3 class="text-white font-bold text-lg mb-6">Get in Touch</h3>
+      <ul class="space-y-5 text-sm font-light">
+        <li class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0"><span class="text-[#6BBF59]">&#128205;</span></div><span class="pt-1">Place Menelik, Djibouti City, Republic of Djibouti</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0"><span class="text-[#6BBF59]">&#128222;</span></div><a href="tel:+25321350403" class="hover:text-[#6BBF59] transition-colors">+253 21 35 04 03</a>
+        </li>
+        <li class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0"><span class="text-[#6BBF59]">&#9993;</span></div><a href="mailto:info@tamini-insurance.dj" class="hover:text-[#6BBF59] transition-colors">info@tamini-insurance.dj</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-light">
+    <p>&copy; 2025 Tamini Insurance &mdash; Djibouti. All rights reserved.</p>
+    <div class="flex gap-6">
+      <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+      <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+      <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a href="https://wa.me/25321350403"
+   class="fixed bottom-6 right-6 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-[0_10px_25px_rgba(37,211,102,0.4)] hover:scale-110 hover:shadow-[0_15px_35px_rgba(37,211,102,0.5)] transition-all duration-300 z-50 text-3xl"
+   title="Chat with us on WhatsApp">
+  <img src="image/icon-whatsapp.svg" alt="" class="w-8 h-8 brightness-0 invert">
+</a>
+
+<script>
+// Mobile menu
+const menu = document.getElementById('mobileMenu');
+const backdrop = document.getElementById('menuBackdrop');
+document.getElementById('mobileMenuBtn').onclick = () => {
+  menu.classList.remove('translate-x-full');
+  backdrop.classList.remove('hidden');
+};
+document.getElementById('mobileClose').onclick = backdrop.onclick = () => {
+  menu.classList.add('translate-x-full');
+  backdrop.classList.add('hidden');
+};
+
+// Scroll reveal and Counters
+const observerOptions = {
+  root: null,
+  rootMargin: '0px',
+  threshold: 0.15
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      // Add visible class with a slight delay based on the element's order if needed
+      e.target.classList.add('visible');
+      
+      // Counter logic
+      if (e.target.classList.contains('reveal') || e.target.classList.contains('reveal-left') || e.target.classList.contains('reveal-right')) {
+        const counters = e.target.querySelectorAll('.counter');
+        counters.forEach(counter => {
+          if(!counter.classList.contains('counted')) {
+            counter.classList.add('counted');
+            const target = +counter.getAttribute('data-target');
+            const suffix = counter.getAttribute('data-suffix') || '';
+            const duration = 2500; // 2.5 seconds for premium slow count
+            const start = performance.now();
+            
+            const updateCounter = (currentTime) => {
+              const elapsed = currentTime - start;
+              const progress = Math.min(elapsed / duration, 1);
+              
+              // Easing function: easeOutExpo
+              const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+              
+              const current = target * easeOut;
+              
+              if (progress < 1) {
+                counter.innerText = Math.ceil(current) + suffix;
+                requestAnimationFrame(updateCounter);
+              } else {
+                counter.innerText = target + suffix;
+              }
+            };
+            requestAnimationFrame(updateCounter);
+          }
+        });
+      }
+
+      // Unobserve to only run animation once
+      observer.unobserve(e.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

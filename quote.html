@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html><html lang="en" class="scroll-smooth"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Get a Quote | Tamini Insurance</title>  <link rel="icon" type="image/png" href="image/favicon.png">
+  <link rel="apple-touch-icon" href="image/favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Outfit', sans-serif; -webkit-font-smoothing: antialiased; }
+  h1,h2,h3,h4,h5,h6 { font-family: 'Sora', sans-serif; }
+  .field { width: 100%; border: 1px solid #dbe3ef; border-radius: .75rem; padding: .9rem 1rem; background: #f8fafc; color: #1f2937; }
+  .field:focus { outline: none; border-color: #6BBF59; box-shadow: 0 0 0 3px rgba(107,191,89,.2); background: #fff; }
+  .card { background: rgba(255,255,255,.92); border: 1px solid rgba(226,232,240,.9); box-shadow: 0 24px 60px rgba(15,23,42,.08); }
+</style>  <link rel="stylesheet" href="css/responsive.css">
+</head><body class="bg-[#F8FAFC] text-gray-800"><nav class="sticky top-0 z-50 backdrop-blur-md bg-[#1F3C88]/95 shadow-[0_4px_30px_rgba(0,0,0,0.15)] border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center group">
+      <img src="image/logo_text.svg" alt="Tamini Insurance" class="h-10 md:h-12 w-auto group-hover:scale-105 transition-transform duration-500 brightness-0 invert"/>
+    </a>
+    <div class="hidden md:flex items-center space-x-8 text-white/90 font-medium">
+      <a href="index.html" class="hover:text-[#6BBF59] transition-colors duration-300">Home</a>
+      <a href="about.html" class="hover:text-[#6BBF59] transition-colors duration-300">About</a>
+      <a href="insurances.html" class="hover:text-[#6BBF59] transition-colors duration-300">Insurances</a>
+      <a href="claims.html" class="hover:text-[#6BBF59] transition-colors duration-300">Claims</a>
+      <a href="contact.html" class="hover:text-[#6BBF59] transition-colors duration-300">Contact</a>
+      <a href="quote.html" class="ml-4 bg-[#6BBF59] text-white px-7 py-3 rounded-xl font-bold shadow-[0_8px_20px_rgba(107,191,89,0.3)] hover:bg-[#5aa94a] hover:-translate-y-1 transition-all duration-300">Get a Quote</a>
+    </div>
+    <button id="mobileMenuBtn" class="md:hidden text-white hover:text-[#6BBF59] text-3xl transition-colors" aria-label="Open menu">&#9776;</button>
+  </div>
+  <div class="w-full h-[3px] bg-[#6BBF59]"></div>
+</nav>
+<div id="mobileMenu" class="fixed top-0 right-0 w-80 h-full bg-[#1F3C88] text-white shadow-2xl translate-x-full transition-transform duration-500 ease-in-out md:hidden z-50">
+  <div class="p-8 flex flex-col space-y-6 text-xl font-medium">
+    <button id="mobileClose" class="text-4xl self-end mb-4 hover:text-[#6BBF59] transition-colors" aria-label="Close menu">&times;</button>
+    <a href="index.html" class="hover:text-[#6BBF59] transition-colors">Home</a>
+    <a href="about.html" class="hover:text-[#6BBF59] transition-colors">About</a>
+    <a href="insurances.html" class="hover:text-[#6BBF59] transition-colors">Insurances</a>
+    <a href="claims.html" class="hover:text-[#6BBF59] transition-colors">Claims</a>
+    <a href="contact.html" class="hover:text-[#6BBF59] transition-colors">Contact</a>
+    <a href="quote.html" class="mt-8 bg-[#6BBF59] text-white py-4 text-center rounded-xl font-bold shadow-lg hover:bg-[#5aa94a] transition-colors">Get a Quote</a>
+  </div>
+</div>
+<div id="menuBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden md:hidden z-40"></div>
+<section class="bg-[#0E1A36] relative overflow-hidden py-20"><div class="absolute inset-0 bg-gradient-to-r from-[#1F3C88] to-[#6BBF59]/30"></div><div class="relative max-w-7xl mx-auto px-6"><p class="text-[#6BBF59] font-bold uppercase tracking-[.2em] mb-4">Fast estimate</p><h1 class="text-4xl md:text-6xl font-extrabold text-white mb-5">Request an insurance quote</h1><p class="text-white/80 text-lg max-w-2xl">Tell us what you need and the Tamini team will follow up with clear guidance and next steps.</p></div></section>
+<main class="py-20"><div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-5 gap-10"><section class="lg:col-span-3 card rounded-2xl p-8 md:p-10"><h2 class="text-2xl font-extrabold text-[#1F3C88] mb-6">Your details</h2><form class="space-y-5" action="mailto:info@tamini-insurance.dj" method="post" enctype="text/plain"><div class="grid md:grid-cols-2 gap-5"><input class="field" name="Full name" placeholder="Full name" required><input class="field" type="tel" name="Phone" placeholder="Phone number" required></div><div class="grid md:grid-cols-2 gap-5"><input class="field" type="email" name="Email" placeholder="Email address"><select class="field" name="Insurance type" required><option value="">Insurance type</option><option>Auto Insurance</option><option>Home Insurance</option><option>Health Insurance</option><option>Travel Insurance</option><option>Business Insurance</option><option>Marine Insurance</option><option>Islamic Takaful</option></select></div><textarea class="field min-h-36" name="Message" placeholder="Briefly describe what you want covered"></textarea><button class="w-full md:w-auto bg-[#6BBF59] text-white px-9 py-4 rounded-xl font-bold hover:bg-[#5aa94a] transition shadow-lg" type="submit">Send Quote Request</button></form></section><aside class="lg:col-span-2 space-y-5"><div class="card rounded-2xl p-8"><h3 class="text-xl font-bold text-[#1F3C88] mb-3">Need help now?</h3><p class="text-gray-600 mb-5">For urgent questions, contact the team directly by phone or WhatsApp.</p><a class="block text-center bg-[#25D366] text-white px-6 py-4 rounded-xl font-bold hover:bg-[#20ba5a]" href="https://wa.me/25321350403"><span class="inline-flex items-center justify-center gap-2"><img src="image/icon-whatsapp.svg" alt="" class="w-5 h-5 brightness-0 invert"> Open WhatsApp</span></a></div><div class="card rounded-2xl p-8"><h3 class="text-xl font-bold text-[#1F3C88] mb-4">What happens next?</h3><ul class="space-y-3 text-gray-600"><li>1. We review your request.</li><li>2. An advisor contacts you.</li><li>3. You receive the recommended cover.</li></ul></div></aside></div></main><footer class="bg-[#0a1226] text-gray-400 pt-16 pb-10 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-6 grid gap-10 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <img src="image/logo_text.svg" class="h-14 mb-5 brightness-0 invert opacity-90" alt="Tamini Insurance">
+      <p class="max-w-xl leading-relaxed">Ethical and reliable insurance solutions for individuals, families and businesses in Djibouti.</p>
+    </div>
+    <div>
+      <h3 class="text-white font-bold mb-4">Company</h3>
+      <ul class="space-y-3"><li><a class="hover:text-[#6BBF59]" href="about.html">About</a></li><li><a class="hover:text-[#6BBF59]" href="insurances.html">Insurances</a></li><li><a class="hover:text-[#6BBF59]" href="claims.html">Claims</a></li><li><a class="hover:text-[#6BBF59]" href="contact.html">Contact</a></li></ul>
+    </div>
+    <div>
+      <h3 class="text-white font-bold mb-4">Contact</h3>
+      <ul class="space-y-3"><li><a class="hover:text-[#6BBF59]" href="tel:+25321350403">+253 21 35 04 03</a></li><li><a class="hover:text-[#6BBF59]" href="mailto:info@tamini-insurance.dj">info@tamini-insurance.dj</a></li><li><a class="text-[#6BBF59] hover:text-white" href="https://wa.me/25321350403"><span class="inline-flex items-center gap-2"><img src="image/icon-whatsapp.svg" alt="" class="w-4 h-4">WhatsApp</span></a></li></ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 mt-10 pt-6 border-t border-white/10 text-center text-sm">&copy; 2026 Tamini Insurance. All rights reserved.</div>
+</footer><script>
+const menu = document.getElementById('mobileMenu');
+const backdrop = document.getElementById('menuBackdrop');
+const openBtn = document.getElementById('mobileMenuBtn');
+const closeBtn = document.getElementById('mobileClose');
+if (openBtn && closeBtn && menu && backdrop) {
+  openBtn.onclick = () => { menu.classList.remove('translate-x-full'); backdrop.classList.remove('hidden'); };
+  closeBtn.onclick = backdrop.onclick = () => { menu.classList.add('translate-x-full'); backdrop.classList.add('hidden'); };
+}
+</script></body></html>
+
+
+
+
+
+

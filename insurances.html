@@ -1,0 +1,468 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Insurances | Tamini Insurance</title>
+
+    <link rel="icon" type="image/png" href="image/favicon.png">
+  <link rel="apple-touch-icon" href="image/favicon.png">
+<!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+
+    :root {
+      --primary: #1F3C88;
+      --secondary: #6BBF59;
+    }
+
+    .card-hover {
+      transition: all .3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.12);
+    }
+    
+    @keyframes floatSlow {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .logo-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    @keyframes zoomInBackground {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.12); }
+    }
+    .animate-zoom {
+      animation: zoomInBackground 18s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+  </style>
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body class="bg-gray-50">
+  
+<!-- ================= NAVBAR ================= -->
+<nav class="sticky top-0 z-50 backdrop-blur-md bg-[#1F3C88]/90 shadow-lg border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <!-- LOGO -->
+    <a href="index.html" class="flex items-center">
+      <img src="image/logo_text.svg" alt="Tamini Insurance Logo" class="h-10 md:h-12 w-auto transition-transform duration-300 hover:scale-105" />
+    </a>
+
+    <!-- DESKTOP MENU -->
+    <div class="hidden md:flex items-center space-x-8 text-white font-medium tracking-wide">
+      <a href="index.html" class="opacity-90 hover:text-[#6BBF59] transition">Home</a>
+      <a href="about.html" class="opacity-90 hover:text-[#6BBF59] transition">About</a>
+      <a href="insurances.html" class="text-[#6BBF59] transition">Insurances</a>
+      <a href="claims.html" class="opacity-90 hover:text-[#6BBF59] transition">Claims</a>
+      <a href="contact.html" class="opacity-90 hover:text-[#6BBF59] transition">Contact</a>
+      <a href="quote.html" class="ml-3 bg-[#6BBF59] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#5aa94a] shadow-md hover:shadow-xl hover:-translate-y-[2px] transition">
+        Get a Quote
+      </a>
+    </div>
+
+    <!-- MOBILE BURGER -->
+    <button id="mobileMenuBtn" class="md:hidden text-white text-3xl">&#9776;</button>
+  </div>
+  <div class="w-full h-[4px] bg-[#6BBF59]"></div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="fixed top-0 right-0 w-72 h-full bg-[#1F3C88] text-white shadow-2xl translate-x-full transition-transform duration-300 md:hidden z-50">
+  <div class="p-6 flex flex-col space-y-6 text-lg font-medium">
+    <button id="mobileClose" class="text-3xl self-end mb-4">&times;</button>
+    <a href="index.html" class="hover:text-[#6BBF59]">Home</a>
+    <a href="about.html" class="hover:text-[#6BBF59]">About</a>
+    <a href="insurances.html" class="text-[#6BBF59]">Insurances</a>
+    <a href="claims.html" class="hover:text-[#6BBF59]">Claims</a>
+    <a href="contact.html" class="hover:text-[#6BBF59]">Contact</a>
+    <a href="quote.html" class="mt-4 bg-[#6BBF59] text-white py-3 text-center rounded-lg font-semibold hover:bg-[#5aa94a] transition">
+      Get a Quote
+    </a>
+  </div>
+</div>
+<div id="menuBackdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden md:hidden z-40"></div>
+
+<!-- HERO SECTION -->
+<section class="relative h-[400px] md:h-[500px] flex items-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="image/tamini-protect.jpg" class="w-full h-full object-cover animate-zoom" alt="Insurances background"/>
+  </div>
+  <div class="absolute inset-0 bg-[#0E1A36]/80 flex items-center justify-center">
+    <div class="text-center px-6">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Our Insurances</h1>
+      <p class="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto">
+        Reliable Insurance for any purpose. Tamini Insurance aims to protect you beyond compensation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- INSURANCES LISTING -->
+<section class="py-24 bg-gray-50 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold text-[#1F3C88] mb-4">Coverage Tailored To You</h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+        We give our customers peace of mind by making their insurance experience easy and convenient. Explore our wide range of insurance products tailored for individuals and businesses.
+      </p>
+    </div>
+
+    <!-- GRID - LOGO CARDS -->
+    <div class="flex flex-wrap justify-center gap-4 md:gap-6 max-w-6xl mx-auto">
+
+      <!-- AUTOMOTIVE -->
+      <a href="auto.html" class="group bg-white w-[160px] h-[160px] flex flex-col items-center justify-center shadow-[0_2px_15px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all border border-gray-100 hover:-translate-y-1">
+        <svg class="w-12 h-12 text-[#6BBF59] mb-3 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+        </svg>
+        <span class="text-[#6BBF59] font-bold text-[14px] tracking-wide uppercase">Automotive</span>
+        <span class="text-[#6BBF59]/70 text-[11px] tracking-widest uppercase mt-0.5 font-medium">Insurance</span>
+      </a>
+
+      <!-- MARINE -->
+      <a href="marine.html" class="group bg-white w-[160px] h-[160px] flex flex-col items-center justify-center shadow-[0_2px_15px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all border border-gray-100 hover:-translate-y-1">
+        <svg class="w-12 h-12 text-[#6BBF59] mb-3 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM12 2L4 7l2 10h12l2-10-8-5zm0 2.8l4.4 2.7-1.1 5.5H8.7l-1.1-5.5L12 4.8z"/>
+        </svg>
+        <span class="text-[#6BBF59] font-bold text-[14px] tracking-wide uppercase">Marine</span>
+        <span class="text-[#6BBF59]/70 text-[11px] tracking-widest uppercase mt-0.5 font-medium">Insurance</span>
+      </a>
+
+      <!-- HOME -->
+      <a href="home.html" class="group bg-white w-[160px] h-[160px] flex flex-col items-center justify-center shadow-[0_2px_15px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all border border-gray-100 hover:-translate-y-1">
+        <svg class="w-12 h-12 text-[#6BBF59] mb-3 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        <span class="text-[#6BBF59] font-bold text-[14px] tracking-wide uppercase">Home</span>
+        <span class="text-[#6BBF59]/70 text-[11px] tracking-widest uppercase mt-0.5 font-medium">Insurance</span>
+      </a>
+
+      <!-- RETAIL -->
+      <a href="retail.html" class="group bg-white w-[160px] h-[160px] flex flex-col items-center justify-center shadow-[0_2px_15px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all border border-gray-100 hover:-translate-y-1">
+        <svg class="w-12 h-12 text-[#6BBF59] mb-3 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/>
+        </svg>
+        <span class="text-[#6BBF59] font-bold text-[14px] tracking-wide uppercase">Retail</span>
+        <span class="text-[#6BBF59]/70 text-[11px] tracking-widest uppercase mt-0.5 font-medium">Insurance</span>
+      </a>
+
+      <!-- BUSINESS -->
+      <a href="business.html" class="group bg-white w-[160px] h-[160px] flex flex-col items-center justify-center shadow-[0_2px_15px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all border border-gray-100 hover:-translate-y-1">
+        <svg class="w-12 h-12 text-[#6BBF59] mb-3 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+        </svg>
+        <span class="text-[#6BBF59] font-bold text-[14px] tracking-wide uppercase">Business</span>
+        <span class="text-[#6BBF59]/70 text-[11px] tracking-widest uppercase mt-0.5 font-medium">Insurance</span>
+      </a>
+
+      <!-- TRAVEL -->
+      <a href="travel.html" class="group bg-white w-[160px] h-[160px] flex flex-col items-center justify-center shadow-[0_2px_15px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all border border-gray-100 hover:-translate-y-1">
+        <svg class="w-12 h-12 text-[#6BBF59] mb-3 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+        <span class="text-[#6BBF59] font-bold text-[14px] tracking-wide uppercase">Travel</span>
+        <span class="text-[#6BBF59]/70 text-[11px] tracking-widest uppercase mt-0.5 font-medium">Insurance</span>
+      </a>
+
+      <!-- PERSONAL -->
+      <a href="personal.html" class="group bg-white w-[160px] h-[160px] flex flex-col items-center justify-center shadow-[0_2px_15px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all border border-gray-100 hover:-translate-y-1">
+        <svg class="w-12 h-12 text-[#6BBF59] mb-3 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+        <span class="text-[#6BBF59] font-bold text-[14px] tracking-wide uppercase">Personal</span>
+        <span class="text-[#6BBF59]/70 text-[11px] tracking-widest uppercase mt-0.5 font-medium">Insurance</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= DETAILED INSURANCE LIST ================= -->
+<section class="py-24 bg-white relative">
+  <div class="max-w-7xl mx-auto px-6">
+    
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-extrabold text-[#1F3C88] mb-4">Detailed Coverage Plans</h2>
+      <p class="text-lg text-gray-500 font-light">Explore the specific benefits and protections of each insurance category.</p>
+    </div>
+
+    <!-- GRID CONTAINER -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- 1. Automotive -->
+      <div class="group flex flex-col bg-white rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(31,60,136,0.1)] transition-all duration-500 overflow-hidden border border-gray-100 relative h-full">
+        <div class="relative h-60 w-full overflow-hidden shrink-0">
+          <div class="absolute inset-0 bg-[#1F3C88]/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Automotive Insurance">
+          <div class="absolute -bottom-8 right-4 z-20 text-[#6BBF59] opacity-90 group-hover:rotate-90 transition-transform duration-700">
+            <svg class="w-20 h-20" fill="none" viewBox="0 0 100 100"><rect x="25" y="25" width="50" height="50" stroke="currentColor" stroke-width="4" transform="rotate(45 50 50)"/><rect x="35" y="35" width="30" height="30" stroke="currentColor" stroke-width="2" transform="rotate(45 50 50)"/></svg>
+          </div>
+        </div>
+        <div class="p-8 flex flex-col flex-grow bg-white relative z-10">
+          <h3 class="text-2xl font-extrabold text-[#1F3C88] mb-4">Automotive Insurance</h3>
+          <p class="text-gray-500 text-[14.5px] leading-relaxed mb-6 font-light flex-grow">
+            It covers two types of insurances: we either compensate the insured for the damages or loss to the insured vehicle, its accessories and spare parts OR we compensate third parties for the sums that the insured vehicle&rsquo;s driver is obliged to pay in compensation for physical and material damage.
+          </p>
+          <a href="auto.html" class="text-[#6BBF59] font-bold text-sm uppercase tracking-wider hover:text-[#1F3C88] transition-colors inline-flex items-center gap-2 w-fit border-b-2 border-transparent hover:border-[#1F3C88]">
+            More Information <span>&rarr;</span>
+          </a>
+        </div>
+        <a href="quote.html" class="bg-[#F8FAFC] group-hover:bg-[#6BBF59] transition-colors duration-500 border-t border-gray-100 flex items-center justify-between px-8 py-5 mt-auto">
+          <span class="text-[#1F3C88] group-hover:text-white font-extrabold text-sm tracking-widest uppercase transition-colors duration-500">Get a Quote</span>
+          <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#6BBF59] group-hover:text-[#1F3C88] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- 2. Marine -->
+      <div class="group flex flex-col bg-white rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(31,60,136,0.1)] transition-all duration-500 overflow-hidden border border-gray-100 relative h-full">
+        <div class="relative h-60 w-full overflow-hidden shrink-0">
+          <div class="absolute inset-0 bg-[#1F3C88]/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Marine Insurance">
+          <div class="absolute -bottom-8 right-4 z-20 text-[#6BBF59] opacity-90 group-hover:rotate-90 transition-transform duration-700">
+            <svg class="w-20 h-20" fill="none" viewBox="0 0 100 100"><rect x="25" y="25" width="50" height="50" stroke="currentColor" stroke-width="4" transform="rotate(45 50 50)"/><rect x="35" y="35" width="30" height="30" stroke="currentColor" stroke-width="2" transform="rotate(45 50 50)"/></svg>
+          </div>
+        </div>
+        <div class="p-8 flex flex-col flex-grow bg-white relative z-10">
+          <h3 class="text-2xl font-extrabold text-[#1F3C88] mb-4">Marine Insurance</h3>
+          <p class="text-gray-500 text-[14.5px] leading-relaxed mb-6 font-light flex-grow">
+            Tamini Insurance provides the proper cover for all imported and exported goods during transport by sea, air or land, as well as insurance coverage of ship hulls &mdash; hull all risk.
+          </p>
+          <a href="marine.html" class="text-[#6BBF59] font-bold text-sm uppercase tracking-wider hover:text-[#1F3C88] transition-colors inline-flex items-center gap-2 w-fit border-b-2 border-transparent hover:border-[#1F3C88]">
+            More Information <span>&rarr;</span>
+          </a>
+        </div>
+        <a href="quote.html" class="bg-[#F8FAFC] group-hover:bg-[#6BBF59] transition-colors duration-500 border-t border-gray-100 flex items-center justify-between px-8 py-5 mt-auto">
+          <span class="text-[#1F3C88] group-hover:text-white font-extrabold text-sm tracking-widest uppercase transition-colors duration-500">Get a Quote</span>
+          <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#6BBF59] group-hover:text-[#1F3C88] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- 3. Home -->
+      <div class="group flex flex-col bg-white rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(31,60,136,0.1)] transition-all duration-500 overflow-hidden border border-gray-100 relative h-full">
+        <div class="relative h-60 w-full overflow-hidden shrink-0">
+          <div class="absolute inset-0 bg-[#1F3C88]/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Home Insurance">
+          <div class="absolute -bottom-8 right-4 z-20 text-[#6BBF59] opacity-90 group-hover:rotate-90 transition-transform duration-700">
+            <svg class="w-20 h-20" fill="none" viewBox="0 0 100 100"><rect x="25" y="25" width="50" height="50" stroke="currentColor" stroke-width="4" transform="rotate(45 50 50)"/><rect x="35" y="35" width="30" height="30" stroke="currentColor" stroke-width="2" transform="rotate(45 50 50)"/></svg>
+          </div>
+        </div>
+        <div class="p-8 flex flex-col flex-grow bg-white relative z-10">
+          <h3 class="text-2xl font-extrabold text-[#1F3C88] mb-2">Home Insurance</h3>
+          <span class="text-[#6BBF59] font-bold text-[12px] tracking-widest uppercase mb-4 block">Insurance against Fire Risk</span>
+          <p class="text-gray-500 text-[14.5px] leading-relaxed mb-6 font-light flex-grow">
+            It covers the insured in the event of loss or damage to insured property as a result of fire and/or lightning strike. However, if the insurer wishes, additional coverage may be added.
+          </p>
+          <a href="home.html" class="text-[#6BBF59] font-bold text-sm uppercase tracking-wider hover:text-[#1F3C88] transition-colors inline-flex items-center gap-2 w-fit border-b-2 border-transparent hover:border-[#1F3C88]">
+            More Information <span>&rarr;</span>
+          </a>
+        </div>
+        <a href="quote.html" class="bg-[#F8FAFC] group-hover:bg-[#6BBF59] transition-colors duration-500 border-t border-gray-100 flex items-center justify-between px-8 py-5 mt-auto">
+          <span class="text-[#1F3C88] group-hover:text-white font-extrabold text-sm tracking-widest uppercase transition-colors duration-500">Get a Quote</span>
+          <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#6BBF59] group-hover:text-[#1F3C88] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- 4. Retail -->
+      <div class="group flex flex-col bg-white rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(31,60,136,0.1)] transition-all duration-500 overflow-hidden border border-gray-100 relative h-full">
+        <div class="relative h-60 w-full overflow-hidden shrink-0">
+          <div class="absolute inset-0 bg-[#1F3C88]/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Retail Insurance">
+          <div class="absolute -bottom-8 right-4 z-20 text-[#6BBF59] opacity-90 group-hover:rotate-90 transition-transform duration-700">
+            <svg class="w-20 h-20" fill="none" viewBox="0 0 100 100"><rect x="25" y="25" width="50" height="50" stroke="currentColor" stroke-width="4" transform="rotate(45 50 50)"/><rect x="35" y="35" width="30" height="30" stroke="currentColor" stroke-width="2" transform="rotate(45 50 50)"/></svg>
+          </div>
+        </div>
+        <div class="p-8 flex flex-col flex-grow bg-white relative z-10">
+          <h3 class="text-2xl font-extrabold text-[#1F3C88] mb-2">Retail Insurance</h3>
+          <span class="text-[#6BBF59] font-bold text-[12px] tracking-widest uppercase mb-4 block">Glass Facade Insurance</span>
+          <p class="text-gray-500 text-[14.5px] leading-relaxed mb-6 font-light flex-grow">
+            We have designed this type of insurance for shops of all sizes, restaurants, hotels and buildings with a glass-wall structures.
+          </p>
+          <a href="retail.html" class="text-[#6BBF59] font-bold text-sm uppercase tracking-wider hover:text-[#1F3C88] transition-colors inline-flex items-center gap-2 w-fit border-b-2 border-transparent hover:border-[#1F3C88]">
+            More Information <span>&rarr;</span>
+          </a>
+        </div>
+        <a href="quote.html" class="bg-[#F8FAFC] group-hover:bg-[#6BBF59] transition-colors duration-500 border-t border-gray-100 flex items-center justify-between px-8 py-5 mt-auto">
+          <span class="text-[#1F3C88] group-hover:text-white font-extrabold text-sm tracking-widest uppercase transition-colors duration-500">Get a Quote</span>
+          <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#6BBF59] group-hover:text-[#1F3C88] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- 5. Business -->
+      <div class="group flex flex-col bg-white rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(31,60,136,0.1)] transition-all duration-500 overflow-hidden border border-gray-100 relative h-full">
+        <div class="relative h-60 w-full overflow-hidden shrink-0">
+          <div class="absolute inset-0 bg-[#1F3C88]/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Business Insurance">
+          <div class="absolute -bottom-8 right-4 z-20 text-[#6BBF59] opacity-90 group-hover:rotate-90 transition-transform duration-700">
+            <svg class="w-20 h-20" fill="none" viewBox="0 0 100 100"><rect x="25" y="25" width="50" height="50" stroke="currentColor" stroke-width="4" transform="rotate(45 50 50)"/><rect x="35" y="35" width="30" height="30" stroke="currentColor" stroke-width="2" transform="rotate(45 50 50)"/></svg>
+          </div>
+        </div>
+        <div class="p-8 flex flex-col flex-grow bg-white relative z-10">
+          <h3 class="text-2xl font-extrabold text-[#1F3C88] mb-4">Business Insurance</h3>
+          <p class="text-gray-500 text-[14.5px] leading-relaxed mb-6 font-light flex-grow">
+            This policy covers the employee or employer against any accident occurring during his work operations, providing stability to your enterprise.
+          </p>
+          <a href="business.html" class="text-[#6BBF59] font-bold text-sm uppercase tracking-wider hover:text-[#1F3C88] transition-colors inline-flex items-center gap-2 w-fit border-b-2 border-transparent hover:border-[#1F3C88]">
+            More Information <span>&rarr;</span>
+          </a>
+        </div>
+        <a href="quote.html" class="bg-[#F8FAFC] group-hover:bg-[#6BBF59] transition-colors duration-500 border-t border-gray-100 flex items-center justify-between px-8 py-5 mt-auto">
+          <span class="text-[#1F3C88] group-hover:text-white font-extrabold text-sm tracking-widest uppercase transition-colors duration-500">Get a Quote</span>
+          <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#6BBF59] group-hover:text-[#1F3C88] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- 6. Travel -->
+      <div class="group flex flex-col bg-white rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(31,60,136,0.1)] transition-all duration-500 overflow-hidden border border-gray-100 relative h-full">
+        <div class="relative h-60 w-full overflow-hidden shrink-0">
+          <div class="absolute inset-0 bg-[#1F3C88]/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Travel Insurance">
+          <div class="absolute -bottom-8 right-4 z-20 text-[#6BBF59] opacity-90 group-hover:rotate-90 transition-transform duration-700">
+            <svg class="w-20 h-20" fill="none" viewBox="0 0 100 100"><rect x="25" y="25" width="50" height="50" stroke="currentColor" stroke-width="4" transform="rotate(45 50 50)"/><rect x="35" y="35" width="30" height="30" stroke="currentColor" stroke-width="2" transform="rotate(45 50 50)"/></svg>
+          </div>
+        </div>
+        <div class="p-8 flex flex-col flex-grow bg-white relative z-10">
+          <h3 class="text-2xl font-extrabold text-[#1F3C88] mb-4">Travel Insurance</h3>
+          <p class="text-gray-500 text-[14.5px] leading-relaxed mb-6 font-light flex-grow">
+            This insurance offers you the protection you need if you have an accident during a business trip or vacation abroad. Travel with absolute peace of mind.
+          </p>
+          <a href="travel.html" class="text-[#6BBF59] font-bold text-sm uppercase tracking-wider hover:text-[#1F3C88] transition-colors inline-flex items-center gap-2 w-fit border-b-2 border-transparent hover:border-[#1F3C88]">
+            More Information <span>&rarr;</span>
+          </a>
+        </div>
+        <a href="quote.html" class="bg-[#F8FAFC] group-hover:bg-[#6BBF59] transition-colors duration-500 border-t border-gray-100 flex items-center justify-between px-8 py-5 mt-auto">
+          <span class="text-[#1F3C88] group-hover:text-white font-extrabold text-sm tracking-widest uppercase transition-colors duration-500">Get a Quote</span>
+          <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#6BBF59] group-hover:text-[#1F3C88] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- 7. Personal -->
+      <div class="group flex flex-col bg-white rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(31,60,136,0.1)] transition-all duration-500 overflow-hidden border border-gray-100 relative h-full">
+        <div class="relative h-60 w-full overflow-hidden shrink-0">
+          <div class="absolute inset-0 bg-[#1F3C88]/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Personal Insurance">
+          <div class="absolute -bottom-8 right-4 z-20 text-[#6BBF59] opacity-90 group-hover:rotate-90 transition-transform duration-700">
+            <svg class="w-20 h-20" fill="none" viewBox="0 0 100 100"><rect x="25" y="25" width="50" height="50" stroke="currentColor" stroke-width="4" transform="rotate(45 50 50)"/><rect x="35" y="35" width="30" height="30" stroke="currentColor" stroke-width="2" transform="rotate(45 50 50)"/></svg>
+          </div>
+        </div>
+        <div class="p-8 flex flex-col flex-grow bg-white relative z-10">
+          <h3 class="text-2xl font-extrabold text-[#1F3C88] mb-4">Personal Insurance</h3>
+          <p class="text-gray-500 text-[14.5px] leading-relaxed mb-6 font-light flex-grow">
+            This policy provides insurance cover for the person or his legal representative in the event of any physical accident or death due to an accident resulting from the use of violence or external visible means.
+          </p>
+          <a href="personal.html" class="text-[#6BBF59] font-bold text-sm uppercase tracking-wider hover:text-[#1F3C88] transition-colors inline-flex items-center gap-2 w-fit border-b-2 border-transparent hover:border-[#1F3C88]">
+            More Information <span>&rarr;</span>
+          </a>
+        </div>
+        <a href="quote.html" class="bg-[#F8FAFC] group-hover:bg-[#6BBF59] transition-colors duration-500 border-t border-gray-100 flex items-center justify-between px-8 py-5 mt-auto">
+          <span class="text-[#1F3C88] group-hover:text-white font-extrabold text-sm tracking-widest uppercase transition-colors duration-500">Get a Quote</span>
+          <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#6BBF59] group-hover:text-[#1F3C88] transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0E1A36] text-gray-300 pt-20 pb-10">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div>
+      <img src="image/logo_text.svg" class="h-20 mb-5 opacity-95" alt="Tamini Logo">
+      <p class="text-[17.5px] leading-relaxed opacity-90">
+        Tamini Insurance provides ethical, reliable and modern insurance solutions for individuals, families and businesses in Djibouti.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-white font-semibold text-lg mb-5 tracking-wide">Company</h3>
+      <ul class="space-y-3 text-[20px] leading-relaxed">
+        <li><a href="about.html" class="hover:text-[#6BBF59] transition">About Us</a></li>
+        <li><a href="insurances.html" class="text-[#6BBF59] transition">Insurance Products</a></li>
+        <li><a href="claims.html" class="hover:text-[#6BBF59] transition">Claims</a></li>
+        <li><a href="contact.html" class="hover:text-[#6BBF59] transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-white font-semibold text-lg mb-5 tracking-wide">Insurance Solutions</h3>
+      <ul class="space-y-3 text-[20px] leading-relaxed">
+        <li><a href="auto.html" class="hover:text-[#6BBF59] transition">Auto Insurance</a></li>
+        <li><a href="home.html" class="hover:text-[#6BBF59] transition">Home Insurance</a></li>
+        <li><a href="travel.html" class="hover:text-[#6BBF59] transition">Travel Insurance</a></li>
+        <li><a href="business.html" class="hover:text-[#6BBF59] transition">Business Insurance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-white font-semibold text-lg mb-5 tracking-wide">Contact Information</h3>
+      <ul class="space-y-4 text-[20px] leading-relaxed">
+        <li class="flex items-start space-x-3">
+          <span class="text-[#6BBF59] mt-1">&#128205;</span>
+          <span>Place Menelik, Djibouti</span>
+        </li>
+        <li class="flex items-start space-x-3">
+          <span class="text-[#6BBF59] mt-1">&#128222;</span>
+          <span>+253 21 35 04 03</span>
+        </li>
+        <li>
+          <a href="https://wa.me/25321350403" class="inline-flex items-center gap-2 px-4 py-2 bg-[#25D366] rounded-lg text-white font-medium hover:bg-[#20ba5a] transition"><img src="image/icon-whatsapp.svg" alt="" class="w-5 h-5 brightness-0 invert"> WhatsApp Us</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 mt-14 pt-6 text-center text-[14.5px] text-gray-400">
+    &copy; 2024 Tamini Insurance. All rights reserved.
+  </div>
+</footer>
+
+<script>
+const menu = document.getElementById('mobileMenu');
+const backdrop = document.getElementById('menuBackdrop');
+const openBtn = document.getElementById('mobileMenuBtn');
+const closeBtn = document.getElementById('mobileClose');
+
+openBtn.onclick = () => {
+  menu.classList.remove('translate-x-full');
+  backdrop.classList.remove('hidden');
+};
+
+closeBtn.onclick = backdrop.onclick = () => {
+  menu.classList.add('translate-x-full');
+  backdrop.classList.add('hidden');
+};
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

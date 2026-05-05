@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Insurance | Tamini Insurance</title>
+    <link rel="icon" type="image/png" href="image/favicon.png">
+  <link rel="apple-touch-icon" href="image/favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Outfit', sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Sora', sans-serif; }
+    @keyframes zoomBg { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
+    .animate-zoom { animation: zoomBg 25s ease-in-out infinite alternate; }
+    .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.4); }
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="bg-[#F8FAFC] text-gray-800">
+
+<!-- ========== NAVBAR ========== -->
+<nav class="sticky top-0 z-50 backdrop-blur-md bg-[#1F3C88]/95 shadow-[0_4px_30px_rgba(0,0,0,0.15)] transition-all duration-300 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center group">
+      <img src="image/logo_text.svg" alt="Tamini Insurance" class="h-10 md:h-12 w-auto group-hover:scale-105 transition-transform duration-500 brightness-0 invert"/>
+    </a>
+    <div class="hidden md:flex items-center space-x-8 text-white/90 font-medium">
+      <a href="index.html"      class="hover:text-[#6BBF59] transition-colors duration-300">Home</a>
+      <a href="about.html"      class="hover:text-[#6BBF59] transition-colors duration-300">About</a>
+      <a href="insurances.html" class="text-[#6BBF59] font-bold">Insurances</a>
+      <a href="contact.html"    class="hover:text-[#6BBF59] transition-colors duration-300">Contact</a>
+      <a href="quote.html" class="ml-4 bg-[#6BBF59] text-white px-7 py-3 rounded-xl font-bold hover:bg-[#5aa94a] hover:-translate-y-1 transition-all duration-300">
+        Get a Quote
+      </a>
+    </div>
+    <button id="mobileMenuBtn" class="md:hidden text-white hover:text-[#6BBF59] text-3xl transition-colors">&#9776;</button>
+  </div>
+  <div class="w-full h-[3px] bg-[#6BBF59]"></div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="fixed top-0 right-0 w-80 h-full bg-[#1F3C88] text-white shadow-2xl translate-x-full transition-transform duration-500 ease-in-out md:hidden z-50">
+  <div class="p-8 flex flex-col space-y-6 text-xl font-medium">
+    <button id="mobileClose" class="text-4xl self-end mb-4 hover:text-[#6BBF59] transition-colors">&times;</button>
+    <a href="index.html"      class="hover:text-[#6BBF59] transition-colors">Home</a>
+    <a href="insurances.html" class="text-[#6BBF59] font-bold">Insurances</a>
+  </div>
+</div>
+<div id="menuBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-40 transition-opacity"></div>
+
+<!-- ========== HERO ========== -->
+<section class="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32d7?auto=format&fit=crop&q=80&w=2000" class="absolute inset-0 w-full h-full object-cover animate-zoom" alt="Business Insurance"/>
+    <div class="absolute inset-0 bg-[#0E1A36]/80 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#F8FAFC] to-transparent opacity-90"></div>
+  </div>
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto reveal mt-10">
+    <span class="inline-block text-[#6BBF59] font-bold tracking-widest uppercase text-sm bg-[#6BBF59]/10 px-4 py-2 rounded-full mb-6 border border-[#6BBF59]/30">Our Products</span>
+    <h1 class="text-5xl md:text-6xl font-extrabold text-[#1F3C88] mb-6 drop-shadow-md">Business Insurance</h1>
+    <p class="text-gray-700 text-lg md:text-xl font-light">Comprehensive coverage for your employees and operations, allowing you to focus on growth.</p>
+  </div>
+</section>
+
+<!-- ========== CONTENT ========== -->
+<section class="py-20 -mt-16 relative z-20">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="glass-card rounded-[2.5rem] p-10 md:p-16 shadow-2xl reveal border-t-8 border-t-[#6BBF59]">
+      <h2 class="text-3xl font-extrabold text-[#1F3C88] mb-4">Protect Your Company's Assets</h2>
+      
+      <p class="text-gray-600 text-lg leading-relaxed mb-10">
+        Tamini Insurance provides vital coverage options designed specifically to secure your workforce and protect your financial standing against internal misconduct.
+      </p>
+
+      <div class="space-y-8">
+        <div class="bg-[#F8FAFC] p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-16 h-16 bg-[#6BBF59]/20 rounded-xl flex items-center justify-center shrink-0">
+            <span class="text-3xl text-[#6BBF59]">&#10003;</span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-[#1F3C88] mb-2">Employee Accident Cover</h3>
+            <p class="text-gray-500 font-light leading-relaxed">This policy covers the employee against any accident occurring during his work, ensuring they are cared for and your business is protected from sudden liabilities.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#F8FAFC] p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-16 h-16 bg-[#1F3C88]/10 rounded-xl flex items-center justify-center shrink-0">
+            <span class="text-3xl text-[#1F3C88]">&#10003;</span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-[#1F3C88] mb-2">Misconduct Insurance</h3>
+            <p class="text-gray-500 font-light leading-relaxed">Insurance against employee's misconduct (theft, fraud, and forgery). It compensates the insured for any financial loss suffered as a direct result of the misconduct of an entrusted employee, in respect of the money or goods entrusted to them.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <h3 class="text-2xl font-bold text-[#1F3C88] mb-6">Let's secure your business operations.</h3>
+        <a href="quote.html" class="inline-flex items-center bg-[#6BBF59] text-white px-10 py-4 rounded-xl font-bold hover:bg-[#5aa94a] shadow-[0_10px_20px_rgba(107,191,89,0.3)] hover:-translate-y-1 transition-all duration-300">
+          Get a Quote Now <span class="ml-2">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-[#0a1226] text-gray-400 pt-24 pb-12 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-6 text-center text-xs font-light">
+    <p>&copy; 2025 Tamini Insurance &mdash; Djibouti. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+const menu = document.getElementById('mobileMenu');
+const backdrop = document.getElementById('menuBackdrop');
+document.getElementById('mobileMenuBtn').onclick = () => { menu.classList.remove('translate-x-full'); backdrop.classList.remove('hidden'); };
+document.getElementById('mobileClose').onclick = backdrop.onclick = () => { menu.classList.add('translate-x-full'); backdrop.classList.add('hidden'); };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+
+
+
+
+
